@@ -42,12 +42,14 @@ export function PageHeader({
   description,
   children,
   tone,
+  compact,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   children?: ReactNode;
   tone?: "dark";
+  compact?: boolean;
 }) {
   const dark = tone === "dark";
   return (
@@ -70,7 +72,7 @@ export function PageHeader({
         className="bg-accent-soft animate-float absolute -bottom-32 -left-16 h-72 w-72 rounded-full opacity-70 blur-3xl [animation-delay:1.5s]"
       />
       <div
-        className="relative mx-auto max-w-6xl px-5 py-16 md:py-24"
+        className={`relative mx-auto max-w-6xl px-5 ${compact ? "py-8 md:py-14" : "py-16 md:py-24"}`}
         style={{
           transform: "translate3d(0, calc(var(--p) * -40px), 0)",
           opacity: "calc(1 - var(--p) * 1.1)",
