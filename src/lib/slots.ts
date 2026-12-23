@@ -42,6 +42,20 @@ export function localToIso(day: string, hhmm: string): string {
   return new Date(atLocal(day, hhmm)).toISOString();
 }
 
+/** Festività italiane: lo studio è chiuso. `day` è YYYY-MM-DD. */
+export function isHoliday(day: string) {
+  const [y, m, d] = day.split("-").map(Number) as [number, number, number];
+  const fixed = ["01-01", "01-06", "04-25", "05-01", "06-02", "08-15", "11-01", "12-08", "12-25", "12-26"];
+  if (fixed.includes(day.slice(5))) return true;
+  // Lunedì dell'Angelo (calcolo gregoriano della Pasqua)
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100;
+  const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+  const n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+  const monday = new Date(Date.UTC(y, Math.floor(n / 31) - 1, (n % 31) + 2));
+  return monday.getUTCMonth() + 1 === m && monday.getUTCDate() === d;
+}
+
 /**
  * Genera gli slot liberi di una giornata per un trattamento di `durationMin`,
  * partendo dalle fasce di disponibilità del medico ed escludendo gli intervalli
@@ -57,6 +71,7 @@ export function computeSlots(
     start: new Date(b.starts_at).getTime(),
     end: new Date(b.ends_at).getTime(),
   }));
+  if (isHoliday(day)) return [];
   const now = Date.now();
   const out: string[] = [];
 

@@ -16,7 +16,6 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { Reveal } from "@/components/site/Reveal";
 import {
   CompareSlider,
-  CountUp,
   CardMarquee,
   Parallax,
   ScrollText,
@@ -335,26 +334,11 @@ function Index() {
                   </Link>
                 </Button>
               </div>
-              <dl className="border-border/70 mt-10 grid max-w-md grid-cols-3 gap-4 border-t pt-6">
-                <div>
-                  <dt className="font-display text-primary text-2xl font-semibold">
-                    <CountUp to={4500} suffix="+" />
-                  </dt>
-                  <dd className="text-muted-foreground text-xs">pazienti seguiti</dd>
-                </div>
-                <div>
-                  <dt className="font-display text-primary text-2xl font-semibold">
-                    <CountUp to={22} suffix=" anni" />
-                  </dt>
-                  <dd className="text-muted-foreground text-xs">di attività</dd>
-                </div>
-                <div>
-                  <dt className="font-display text-primary text-2xl font-semibold">
-                    <CountUp to={4.9} decimals={1} suffix="/5" />
-                  </dt>
-                  <dd className="text-muted-foreground text-xs">recensioni verificate</dd>
-                </div>
-              </dl>
+              <ul className="border-border/70 text-muted-foreground mt-10 grid max-w-md grid-cols-3 gap-4 border-t pt-6 text-xs">
+                <li>Prenotazione online</li>
+                <li>Prezzi e durate chiari</li>
+                <li>Ogni passaggio spiegato</li>
+              </ul>
             </div>
           </Reveal>
           <Parallax speed={0.05} className="relative">
