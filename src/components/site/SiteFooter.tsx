@@ -102,6 +102,11 @@ export function SiteFooter({ className }: { className?: string }) {
           </nav>
         </div>
       </div>
-    </footer>
+    <div className="mx-auto w-full max-w-6xl px-5 py-6 text-center">
+        <a href="/admin" className="inline-flex min-h-12 items-center justify-center rounded-full border border-current px-6 text-sm font-semibold">
+          Entra nella demo del gestionale
+        </a>
+      </div>
+      </footer>
   );
 }

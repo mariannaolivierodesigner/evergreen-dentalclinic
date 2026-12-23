@@ -98,12 +98,7 @@ function AdminGate() {
           <>
             <div className="mt-6 rounded-xl border border-dashed border-current/30 p-4 text-sm">
               <p className="font-semibold">Accesso demo, non serve registrarsi</p>
-              <p className="mt-2 break-all">
-                Email: <span className="select-all font-mono">{DEMO_EMAIL}</span>
-              </p>
-              <p className="mt-1">
-                Password: <span className="select-all font-mono">{DEMO_PASSWORD}</span>
-              </p>
+<p className="mt-2 text-muted-foreground">Un clic e sei dentro. I dati sono di prova.</p>
             <button
               type="button"
               onClick={() => login(DEMO_EMAIL, DEMO_PASSWORD)}
@@ -113,7 +108,9 @@ function AdminGate() {
               {busy ? "Accesso in corso…" : "Entra nella demo"}
             </button>
             </div>
-            <form onSubmit={signIn} className="mt-6 space-y-4">
+            <details className="mt-6">
+<summary className="cursor-pointer py-3 text-sm underline underline-offset-4">Accesso riservato allo staff</summary>
+<form onSubmit={signIn} className="mt-6 space-y-4">
               <div>
                 <Label htmlFor="ad-email">Email</Label>
                 <Input
@@ -121,7 +118,6 @@ function AdminGate() {
                   name="email"
                   type="email"
                   required
-                  defaultValue={DEMO_EMAIL}
                   className="mt-1.5"
                 />
               </div>
@@ -132,7 +128,6 @@ function AdminGate() {
                   name="password"
                   type="password"
                   required
-                  defaultValue={DEMO_PASSWORD}
                   className="mt-1.5"
                 />
               </div>
@@ -140,6 +135,7 @@ function AdminGate() {
                 Accedi
               </Button>
             </form>
+</details>
           </>
         ) : (
           <div className="mt-6 space-y-4">

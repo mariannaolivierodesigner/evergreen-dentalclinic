@@ -1,0 +1,34 @@
+{
+  "redirects": [
+    {
+      "source": "/login",
+      "destination": "/admin",
+      "permanent": false
+    },
+    {
+      "source": "/accedi",
+      "destination": "/admin",
+      "permanent": false
+    },
+    {
+      "source": "/registrati",
+      "destination": "/admin",
+      "permanent": false
+    },
+    {
+      "source": "/register",
+      "destination": "/admin",
+      "permanent": false
+    },
+    {
+      "source": "/demo",
+      "destination": "/admin",
+      "permanent": false
+    },
+    {
+      "source": "/gestionale",
+      "destination": "/admin",
+      "permanent": false
+    }
+  ]
+}
