@@ -10,8 +10,10 @@ import { translateAuthError } from "@/lib/auth-errors";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Logo } from "@/components/site/Logo";
+
+const DEMO_EMAIL = "mariannaolivierodesigner+demo@gmail.com";
+const DEMO_PASSWORD = "DemoAccesso2026";
 
 export const Route = createFileRoute("/admin")({
   ssr: false,
@@ -79,31 +81,6 @@ function AdminGate() {
     if (error) toast.error(translateAuthError(error.message));
   }
 
-  async function signUp(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const fd = new FormData(e.currentTarget);
-    const password = String(fd.get("password") ?? "");
-    if (password.length < 8) {
-      toast.error("La password deve avere almeno 8 caratteri.");
-      return;
-    }
-    setBusy(true);
-    const { error } = await supabase.auth.signUp({
-      email: String(fd.get("email") ?? ""),
-      password,
-      options: {
-        emailRedirectTo: `${window.location.origin}/admin`,
-        data: { full_name: String(fd.get("full_name") ?? "") },
-      },
-    });
-    setBusy(false);
-    if (error) {
-      toast.error(translateAuthError(error.message));
-      return;
-    }
-    toast.success("Account creato: se richiesto, conferma l'email e torna su questa pagina.");
-  }
-
   return (
     <div className="bg-calm flex min-h-dvh flex-col items-center justify-center px-5 py-12">
       <Link to="/" className="mb-8">
@@ -111,68 +88,53 @@ function AdminGate() {
       </Link>
 
       <div className="surface-card w-full max-w-md p-6 md:p-8">
-        <h1 className="font-display text-2xl">Accesso al gestionale</h1>
+        <h1 className="font-display text-2xl">Accesso demo al gestionale</h1>
         <p className="text-muted-foreground mt-2 text-sm">
           Area riservata allo staff: calendario, appuntamenti, ferie e permessi, registro modifiche.
         </p>
 
         {!user ? (
-          <Tabs defaultValue="signin" className="mt-6">
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="signin">Accedi</TabsTrigger>
-              <TabsTrigger value="signup">Registrati</TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="signin">
-              <form onSubmit={signIn} className="mt-6 space-y-4">
-                <div>
-                  <Label htmlFor="ad-email">Email</Label>
-                  <Input id="ad-email" name="email" type="email" required className="mt-1.5" />
-                </div>
-                <div>
-                  <Label htmlFor="ad-pw">Password</Label>
-                  <Input id="ad-pw" name="password" type="password" required className="mt-1.5" />
-                </div>
-                <Button type="submit" variant="hero" size="lg" className="w-full" disabled={busy}>
-                  Accedi
-                </Button>
-              </form>
-            </TabsContent>
-
-            <TabsContent value="signup">
-              <form onSubmit={signUp} className="mt-6 space-y-4">
-                <div>
-                  <Label htmlFor="ad-name">Nome e cognome</Label>
-                  <Input
-                    id="ad-name"
-                    name="full_name"
-                    required
-                    maxLength={120}
-                    className="mt-1.5"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="ad-email2">Email</Label>
-                  <Input id="ad-email2" name="email" type="email" required className="mt-1.5" />
-                </div>
-                <div>
-                  <Label htmlFor="ad-pw2">Password</Label>
-                  <Input
-                    id="ad-pw2"
-                    name="password"
-                    type="password"
-                    required
-                    minLength={8}
-                    className="mt-1.5"
-                  />
-                  <p className="text-muted-foreground mt-1 text-xs">Almeno 8 caratteri.</p>
-                </div>
-                <Button type="submit" variant="hero" size="lg" className="w-full" disabled={busy}>
-                  Crea account
-                </Button>
-              </form>
-            </TabsContent>
-          </Tabs>
+          <>
+            <div className="mt-6 rounded-xl border border-dashed border-current/30 p-4 text-sm">
+              <p className="font-semibold">Accesso demo, non serve registrarsi</p>
+              <p className="mt-2 break-all">
+                Email: <span className="select-all font-mono">{DEMO_EMAIL}</span>
+              </p>
+              <p className="mt-1">
+                Password: <span className="select-all font-mono">{DEMO_PASSWORD}</span>
+              </p>
+              <p className="mt-2 opacity-70">
+                I campi sono già compilati: basta premere il pulsante di accesso.
+              </p>
+            </div>
+            <form onSubmit={signIn} className="mt-6 space-y-4">
+              <div>
+                <Label htmlFor="ad-email">Email</Label>
+                <Input
+                  id="ad-email"
+                  name="email"
+                  type="email"
+                  required
+                  defaultValue={DEMO_EMAIL}
+                  className="mt-1.5"
+                />
+              </div>
+              <div>
+                <Label htmlFor="ad-pw">Password</Label>
+                <Input
+                  id="ad-pw"
+                  name="password"
+                  type="password"
+                  required
+                  defaultValue={DEMO_PASSWORD}
+                  className="mt-1.5"
+                />
+              </div>
+              <Button type="submit" variant="hero" size="lg" className="w-full" disabled={busy}>
+                Accedi
+              </Button>
+            </form>
+          </>
         ) : (
           <div className="mt-6 space-y-4">
             <p className="text-sm">
