@@ -1,3 +1,5 @@
+import { seedDemo } from "@/lib/demo-seed";
+import { useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -100,6 +102,12 @@ function StaffPage() {
   const { user } = useSession();
   const { isStaff, isAdmin, isPending } = useRoles(user?.id);
   const queryClient = useQueryClient();
+  useEffect(() => {
+    if (!isStaff) return;
+    seedDemo().then((added) => {
+      if (added) queryClient.invalidateQueries();
+    });
+  }, [isStaff, queryClient]);
   const [day, setDay] = useState(isoDay(new Date()));
   const [agendaPeriod, setAgendaPeriod] = useState<"day" | "week" | "month">("week");
   const agendaRange = (() => {
@@ -353,10 +361,22 @@ function StaffPage() {
               </Button>
             </div>
 
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-3"
+              onClick={() => setDay(isoDay(new Date()))}
+            >
+              Torna a oggi
+            </Button>
             <div className="mt-6">
               {agenda.isPending ? (
                 <Skeleton className="h-40 w-full rounded-3xl" />
-              ) : (agenda.data ?? []).length === 0 ? null : (
+              ) : (agenda.data ?? []).length === 0 ? (
+                <p className="surface-card text-muted-foreground p-5 text-sm">
+                  Nessun appuntamento in questo periodo.
+                </p>
+              ) : (
                 <ul className="space-y-3">
                   {(agenda.data ?? []).map((a, idx, arr) => (
                     <li key={a.id} className="space-y-3 list-none">
