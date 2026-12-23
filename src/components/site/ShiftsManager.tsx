@@ -124,7 +124,7 @@ export function ShiftsManager() {
                         size="icon"
                         className="h-6 w-6"
                         aria-label={`Rimuovi turno ${day.label} ${s.start_time.slice(0, 5)}`}
-                        onClick={() => deleteMutation.mutate(s.id)}
+                        onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && deleteMutation.mutate(s.id)}
                       >
                         <Trash2 className="size-3.5" />
                       </Button>

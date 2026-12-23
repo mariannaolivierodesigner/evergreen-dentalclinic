@@ -125,6 +125,9 @@ function StaffPage() {
       to: isoDay(new Date(d.getFullYear(), d.getMonth() + 1, 0)),
     };
   })();
+  const [patientQuery, setPatientQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("tutti");
+  const [doctorFilter, setDoctorFilter] = useState("tutti");
   const [docPatientId, setDocPatientId] = useState<string>("");
   const [docTitle, setDocTitle] = useState("");
   const [docKind, setDocKind] = useState<(typeof DOCUMENT_KINDS)[number]>("referto");
@@ -369,6 +372,36 @@ function StaffPage() {
             >
               Torna a oggi
             </Button>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <select
+                aria-label="Filtra per stato"
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="bg-background border-border h-12 rounded-xl border px-3 text-base"
+              >
+                <option value="tutti">Tutti gli stati</option>
+                {STATUSES.map((v) => (
+                  <option key={v} value={v}>
+                    {STATUS_LABEL[v]}
+                  </option>
+                ))}
+              </select>
+              <select
+                aria-label="Filtra per medico"
+                value={doctorFilter}
+                onChange={(e) => setDoctorFilter(e.target.value)}
+                className="bg-background border-border h-12 rounded-xl border px-3 text-base"
+              >
+                <option value="tutti">Tutti i medici</option>
+                {[...new Set((agenda.data ?? []).map((a) => a.doctors?.full_name ?? ""))]
+                  .filter(Boolean)
+                  .map((name) => (
+                    <option key={name} value={name}>
+                      {name}
+                    </option>
+                  ))}
+              </select>
+            </div>
             <div className="mt-6">
               {agenda.isPending ? (
                 <Skeleton className="h-40 w-full rounded-3xl" />
@@ -378,7 +411,13 @@ function StaffPage() {
                 </p>
               ) : (
                 <ul className="space-y-3">
-                  {(agenda.data ?? []).map((a, idx, arr) => (
+                  {(agenda.data ?? [])
+                    .filter(
+                      (a) =>
+                        (statusFilter === "tutti" || a.status === statusFilter) &&
+                        (doctorFilter === "tutti" || a.doctors?.full_name === doctorFilter),
+                    )
+                    .map((a, idx, arr) => (
                     <li key={a.id} className="space-y-3 list-none">
                       {agendaPeriod !== "day" &&
                       (idx === 0 ||
@@ -468,8 +507,23 @@ function StaffPage() {
             {patients.isPending ? (
               <Skeleton className="h-40 w-full rounded-3xl" />
             ) : (
+              <>
+              <Input
+                type="search"
+                aria-label="Cerca paziente"
+                placeholder="Cerca per nome, email o telefono"
+                value={patientQuery}
+                onChange={(e) => setPatientQuery(e.target.value)}
+                className="mb-4 h-12"
+              />
               <ul className="grid gap-3 md:grid-cols-2">
-                {(patients.data ?? []).map((p) => (
+                {(patients.data ?? [])
+                  .filter((p) =>
+                    `${p.full_name} ${p.email ?? ""} ${p.phone ?? ""}`
+                      .toLowerCase()
+                      .includes(patientQuery.trim().toLowerCase()),
+                  )
+                  .map((p) => (
                   <li key={p.id} className="surface-card p-5">
                     <p className="font-semibold">{p.full_name}</p>
                     <p className="text-muted-foreground text-sm">
@@ -485,9 +539,17 @@ function StaffPage() {
                         Condizioni: {p.conditions.join(", ")}
                       </p>
                     ) : null}
+                    <details className="mt-3 text-sm">
+                      <summary className="cursor-pointer py-2 font-medium">Scheda dettaglio</summary>
+                      <dl className="text-muted-foreground mt-1 space-y-1">
+                        <div>Data di nascita: {p.birth_date ? formatDate(p.birth_date) : "—"}</div>
+                        <div>Paziente dal: {formatDate(p.created_at)}</div>
+                      </dl>
+                    </details>
                   </li>
                 ))}
               </ul>
+              </>
             )}
           </TabsContent>
 
