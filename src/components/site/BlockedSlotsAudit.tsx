@@ -224,23 +224,25 @@ export function BlockedSlotsAudit() {
         <p className="text-muted-foreground text-sm">
           {total} modifiche · pagina {page} di {pages}
         </p>
-        <div className="flex-1" />
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={page <= 1 || audit.isFetching}
-          onClick={() => setPage((p) => Math.max(1, p - 1))}
-        >
-          Precedente
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={page >= pages || audit.isFetching}
-          onClick={() => setPage((p) => Math.min(pages, p + 1))}
-        >
-          Successiva
-        </Button>
+        <div className="hidden flex-1 sm:block" />
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={page <= 1 || audit.isFetching}
+            onClick={() => setPage((p) => Math.max(1, p - 1))}
+          >
+            Precedente
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={page >= pages || audit.isFetching}
+            onClick={() => setPage((p) => Math.min(pages, p + 1))}
+          >
+            Successiva
+          </Button>
+        </div>
       </div>
     </section>
   );
