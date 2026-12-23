@@ -12,7 +12,7 @@ export const Route = createFileRoute("/chi-siamo")({
       {
         name: "description",
         content:
-          "22 anni di odontoiatria a Milano: il nostro team, il metodo di lavoro e i valori che guidano lo Studio Longobardi.",
+          "Odontoiatria a Milano: il nostro team, il metodo di lavoro e i valori che guidano lo Studio Longobardi.",
       },
       { property: "og:title", content: "Chi siamo — Studio Longobardi" },
       {
